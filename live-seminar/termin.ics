@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Liebnau//Live-Seminar//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:live-seminar-2027-01-15@davidliebnau.com
+DTSTAMP:20270115T160000Z
+DTSTART:20270115T160000Z
+DTEND:20270115T173000Z
+SUMMARY:Live-Seminar mit David Liebnau: Dein nächster Schritt
+DESCRIPTION:Online in Microsoft Teams. Den Link bekommst du per Mail.
+LOCATION:Online (Microsoft Teams)
+URL:https://davidliebnau.com/live-seminar/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+{
+  "_hinweis": "Einzige Quelle fuer den Termin des Live-Seminars auf /live-seminar/ und /live-seminar/bestaetigt/ sowie fuer die Kalenderdatei /live-seminar/termin.ics. Zeiten als Ortszeit Europe/Berlin. status: 'geplant' (Anmeldung zu diesem Termin) oder 'einladungsliste' (kein Termin, Eintrag fuer die naechste Einladung). Nach jeder Aenderung: python3 tools/live_seminar.py, vor jedem Merge: python3 tools/live_seminar.py --pruefen. Der Teams-Link steht bewusst nicht hier, er geht nur per Mail an bestaetigte Anmeldungen. Eine formular_id mit 'platzhalter' darf nie live gehen.",
+  "termin": {
+    "id": "2027-01-15",
+    "start": "2027-01-15T17:00",
+    "ende": "2027-01-15T18:30",
+    "zeitzone": "Europe/Berlin",
+    "sprache": "Deutsch",
+    "status": "geplant"
+  },
+  "mailerlite": {
+    "konto": "451981",
+    "formular_id": "platzhalter"
+  }
+}

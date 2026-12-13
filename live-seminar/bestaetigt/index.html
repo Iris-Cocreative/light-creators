@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Bestaetigungsseite nach dem Klick in der Double-Opt-In-Mail. Bleibt dauerhaft noindex.
+     Plausible zaehlt den Aufruf dieser Seite als Ziel (Seitenaufruf /live-seminar/bestaetigt/).
+     Das ist ein Diagnosewert, kein Nachweis der Einwilligung: der liegt in MailerLite. -->
+<meta name="robots" content="noindex, nofollow"/>
+<title>Du bist dabei · Live-Seminar mit David Liebnau</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/assets/fonts.css"/>
+<link rel="stylesheet" href="/assets/live-seminar.css"/>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-PE8LepbzU6ohWEdNxpoeQ.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/json" id="ls-termin">{"id": "2027-01-15", "status": "geplant", "start": "2027-01-15T16:00:00Z", "ende": "2027-01-15T17:30:00Z"}</script>
+</head>
+<body class="ls-seite-dunkel" data-modus="geplant">
+
+<header class="ls-hero ls-bestaetigt">
+  <div class="ls-kopf"><a href="/">David Liebnau<em>.</em></a></div>
+  <div class="ls-hero-raster">
+    <section class="ls-karte" aria-labelledby="ls-titel">
+      <div data-nur="geplant">
+        <h1 class="ls-h2" id="ls-titel" style="margin-top:0">Du bist dabei.</h1>
+        <p style="margin-top:16px">Deine Adresse ist bestätigt. Wir sehen uns am <span data-termin="datum">Freitag, 15. Januar 2027</span>, <span data-termin="uhrzeit">17:00 bis 18:30 Uhr</span> (<span data-termin="zone">MEZ</span>), online in Microsoft Teams.</p>
+        <p style="margin-top:12px">Den Link schicke ich dir gleich per Mail und noch einmal kurz vor dem Seminar.</p>
+        <a class="ls-knopf" href="/live-seminar/termin.ics" download>In meinen Kalender eintragen</a>
+      </div>
+      <div data-nur="einladungsliste">
+        <h1 class="ls-h2" style="margin-top:0">Du bist auf der Einladungsliste.</h1>
+        <p style="margin-top:16px">Deine Adresse ist bestätigt. Sobald der nächste Termin feststeht, lade ich dich ein.</p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<footer class="ls-fuss">
+  <div><div class="ls-fuss-name">David Liebnau</div>mail@davidliebnau.com</div>
+  <nav aria-label="Rechtliches"><a href="/">davidliebnau.com</a><span class="sep">·</span><a href="/impressum/">Impressum</a><span class="sep">·</span><a href="/datenschutz/">Datenschutz</a></nav>
+</footer>
+
+<script>
+  // Nach Beginn eines geplanten Termins: Text der Einladungsliste zeigen.
+  (function () {
+    try {
+      var t = JSON.parse(document.getElementById('ls-termin').textContent);
+      if (t.status === 'geplant' && Date.now() >= Date.parse(t.start)) document.body.setAttribute('data-modus', 'einladungsliste');
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
