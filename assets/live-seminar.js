@@ -26,10 +26,15 @@
 
   // 2. Herkunft: utm_source aus der Adresse, sonst grob aus dem Referrer
   function herkunft() {
-    var q = new URLSearchParams(window.location.search).get('utm_source');
+    // Gespeichert wird Quelle und Medium, etwa "instagram.organic_social"
+    // oder spaeter "instagram.paid_social". So bleiben bezahlte und
+    // organische Besuche in MailerLite getrennt.
+    var p = new URLSearchParams(window.location.search);
+    var sauber = function (v) { return (v || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30); };
+    var q = sauber(p.get('utm_source'));
     if (q) {
-      q = q.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 40);
-      if (q) return q;
+      var m = sauber(p.get('utm_medium'));
+      return m ? q + '.' + m : q;
     }
     var r = '';
     try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { r = ''; }
