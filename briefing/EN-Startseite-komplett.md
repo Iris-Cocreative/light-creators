@@ -366,7 +366,7 @@ THE NEXT STEP
 Three ways to talk to me.
 
 **For organisations: briefing conversation**
-60 minutes, free of charge, by video. You describe the situation, I tell you
+30 minutes, no obligation, by video. You describe the situation, I tell you
 whether and how I would work with it. Afterwards you receive an outline with
 format, scope, timeline and price, within a week at the latest. Without this
 conversation I make no offer.
