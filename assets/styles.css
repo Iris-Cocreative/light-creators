@@ -1992,7 +1992,6 @@ podcast-cover { display: contents; }
 .neue-folge-text .eyebrow { display: block; margin-bottom: 1.25rem; }
 .neue-folge-text h2 { margin-bottom: 1.25rem; }
 .neue-folge-text p { max-width: 48ch; }
-.neue-folge-youtube { display: inline-block; margin-top: 1.75rem; }
 .neue-folge-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 @media (max-width: 760px) { .neue-folge-grid { grid-template-columns: 1fr; } }
 
@@ -2229,6 +2228,18 @@ footer {
   color: var(--accent);
   font-size: 1rem;
 }
+.footer-social { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.footer-social a {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-deep-blue);
+  color: var(--color-deep-blue);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  transition: background 0.3s, color 0.3s;
+}
+.footer-social a:hover,
+.footer-social a:focus-visible { background: var(--color-deep-blue); color: var(--color-cream); }
 .footer-col h5 {
   font-family: var(--font-body);
   font-size: 0.75rem;
