@@ -353,6 +353,13 @@ python3 tools/generate_episode.py new 30 \
 Das schreibt die Seite und aktualisiert `episodes-meta.json`, `podcast.html`
 und `sitemap.xml` in einem Zug.
 
+Eigenes Cover (seit Folge 30): Bilder als `ep-NN-cover.webp` (800),
+`ep-NN-cover-sm.webp` (240) und `ep-NN-og.jpg` (1200 × 630) in
+`assets/podcast/` ablegen und `--cover ep-NN` mitgeben. Im Text gehen Links
+`[Text](Adresse)`, `**fett**` und `*kursiv*`. Von Hand zu pflegen bleiben in
+`podcast.html` der Abschnitt `#neue-folge` und die drei Karten unter
+„Ausgewählte Episoden zum Weiterlesen".
+
 Weitere Befehle: `check --diff` zeigt, was sich ändern würde, ohne zu
 schreiben. `rebuild` baut alle Episodenseiten aus der Vorlage neu. `sync`
 schreibt nur die abgeleiteten Stellen neu.

@@ -158,6 +158,26 @@
   </div>
 </section>
 
+<!-- ============================================ NEUE FOLGE ============================================ -->
+<section class="neue-folge" id="neue-folge">
+  <div class="container">
+    <div class="neue-folge-grid">
+      <a class="neue-folge-cover" href="episodes/ep-30-dein-koerper-weiss-es-laengst.html">
+        <img src="assets/podcast/ep-30-cover.webp" width="800" height="800" alt="Leise Kraft, Folge 30: Dein Körper weiß es längst. Gespräch mit meinem Sohn Joshua." />
+      </a>
+      <div class="neue-folge-text">
+        <span class="eyebrow">Neue Folge · Episode 30</span>
+        <h2>Dein Körper weiß es <em>längst.</em></h2>
+        <p>Du weißt nicht, wie es weitergeht? Ein Gespräch mit meinem Sohn Joshua darüber, wie du Verstand und Bauchgefühl für deine Entscheidung nutzt.</p>
+        <div class="neue-folge-actions">
+          <a href="https://open.spotify.com/show/2VJVvcbnTtvoDrmSSdTGZ2" class="btn btn--gold" target="_blank" rel="noopener">Jetzt reinhören <span class="arrow">→</span></a>
+          <a href="episodes/ep-30-dein-koerper-weiss-es-laengst.html" class="btn btn--ghost">Artikel lesen <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================ EMBEDDED PLAYER ============================================ -->
 <section id="player" class="player-section on-dark">
   <div class="container">
@@ -470,6 +490,20 @@
 
     <div class="blog-grid">
       <article class="blog-card">
+        <a class="episode-card-link" href="episodes/ep-30-dein-koerper-weiss-es-laengst.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="blog-thumb"><img class="blog-cover" src="assets/podcast/ep-30-cover.webp" width="800" height="800" loading="lazy" alt="Cover der Folge: Dein Körper weiß es längst" /></div>
+        <div class="blog-body">
+          <div class="blog-tags">
+            <span class="blog-tag">Intuition</span>
+            <span class="blog-tag">Entscheidung</span>
+          </div>
+          <h3>Dein Körper weiß es längst</h3>
+          <p class="blog-excerpt">Wie du Verstand und Bauchgefühl nutzt, wenn du nicht weißt, wie es weitergeht.</p>
+          <div class="blog-meta">Episode 30 · Dezember 2026</div>
+        </div>
+      </article>
+
+      <article class="blog-card">
         <a class="episode-card-link" href="episodes/ep-28-wo-machst-du-gerade-zu-viel.html" tabindex="-1" aria-hidden="true"></a>
         <div class="blog-thumb"><img class="blog-cover" src="assets/podcast-cover-spotify.webp" width="800" height="800" loading="lazy" alt="Leise Kraft — Podcast-Cover" /></div>
         <div class="blog-body">
@@ -494,20 +528,6 @@
           <h3>Scalable Logic: Die drei Fragen, die Investoren wirklich stellen</h3>
           <p class="blog-excerpt">Burggraben, Unit Economics, Cash-Logik — und warum Antworten verkörpert sein müssen, nicht nur gewusst.</p>
           <div class="blog-meta">Episode 27 · Mai 2026</div>
-        </div>
-      </article>
-
-      <article class="blog-card">
-        <a class="episode-card-link" href="episodes/ep-26-deine-analytische-staerke-ist-dein-groesster-hebel-und-.html" tabindex="-1" aria-hidden="true"></a>
-        <div class="blog-thumb"><img class="blog-cover" src="assets/podcast-cover-spotify.webp" width="800" height="800" loading="lazy" alt="Leise Kraft — Podcast-Cover" /></div>
-        <div class="blog-body">
-          <div class="blog-tags">
-            <span class="blog-tag">Vision Resonance</span>
-            <span class="blog-tag">Analytische Stärke</span>
-          </div>
-          <h3>Deine analytische Stärke ist dein größter Hebel. Und manchmal dein blinder Fleck.</h3>
-          <p class="blog-excerpt">Warum Erklären in entscheidenden Momenten Distanz schafft — und wie Vision Resonance entsteht, wenn Strategie allein aufhört zu wirken.</p>
-          <div class="blog-meta">Episode 26 · Mai 2026</div>
         </div>
       </article>
     </div>
@@ -661,6 +681,10 @@
 
   // Newer episodes: number is in shortDescription ("Leise Kraft: #29,")
   // Older episodes: number is at start of trackName ("#0: Wer bin ich...")
+  function normTitle(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim();
+  }
+
   function getContentNum(ep) {
     var override = NUMBER_OVERRIDES[String(ep.trackId)];
     if (override !== undefined) return override;
@@ -668,6 +692,13 @@
     if (dm) return parseInt(dm[1], 10);
     var tm = (ep.trackName || '').match(/^#\s*(\d+)/);
     if (tm) return parseInt(tm[1], 10);
+    // Neither pattern matched: compare the title with episodes-meta.json, so an
+    // episode published without "#N" isn't mistaken for the trailer.
+    var name = normTitle(ep.trackName);
+    for (var key in meta) {
+      var t = normTitle(meta[key].title);
+      if (t.length > 11 && name.indexOf(t) !== -1) return parseInt(key, 10);
+    }
     return null;
   }
 
@@ -694,6 +725,9 @@
       eyebrow = 'Episode ' + pad(contentNum) + label;
     }
 
+    var thumb = (m && m.cover)
+      ? 'assets/podcast/' + m.cover + '-cover-sm.webp'
+      : 'assets/podcast-cover-spotify-sm.webp';
     var spotifyUrl = (m && m.spotifyUrl) ? m.spotifyUrl : SPOTIFY_SHOW;
     var cardLink = (m && m.subpage)
       ? '<a class="episode-card-link" href="' + m.subpage + '" tabindex="-1" aria-hidden="true"></a>'
@@ -705,7 +739,7 @@
     return '<article class="episode">'
       + cardLink
       + '<div class="episode-thumb">'
-        + '<img src="assets/podcast-cover-spotify-sm.webp" width="240" height="240" loading="lazy" alt="' + thumbLabel + '" />'
+        + '<img src="' + thumb + '" width="240" height="240" loading="lazy" alt="' + thumbLabel + '" />'
       + '</div>'
       + '<div class="episode-body">'
         + '<span class="eyebrow">' + eyebrow + '</span>'
@@ -817,6 +851,7 @@
     <li><a href="https://davidliebnau.com/episodes/ep-27-scalable-logic-die-drei-fragen-die-investoren-wirklich-.html">Episode 27: Wie investitionswürdig ist dein Unternehmen wirklich?</a></li>
     <li><a href="https://davidliebnau.com/episodes/ep-28-wo-machst-du-gerade-zu-viel.html">Episode 28: Wo machst du gerade zu viel?</a></li>
     <li><a href="https://davidliebnau.com/episodes/ep-29-ich-frage-erst-um-hilfe-wenn-ich-es-nicht-mehr-alleine-.html">Episode 29: Ich frage erst um Hilfe, wenn ich es nicht mehr alleine schaffe.</a></li>
+    <li><a href="https://davidliebnau.com/episodes/ep-30-dein-koerper-weiss-es-laengst.html">Episode 30: Dein Körper weiß es längst</a></li>
     <!-- EPISODE-INDEX:END -->
     </ul>
   </nav>

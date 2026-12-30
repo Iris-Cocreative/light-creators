@@ -62,6 +62,12 @@ REQUIRED_FIELDS = [
     'spotifyUrl', 'tags', 'featured', 'trackIdOverride',
 ]
 
+# Freiwillig. "cover": "ep-30" heisst: die Folge hat eigene Bilder unter
+# assets/podcast/: ep-30-cover.webp (800), ep-30-cover-sm.webp (240) und
+# ep-30-og.jpg (1200 x 630). Ohne das Feld gilt das Cover der Show.
+OPTIONAL_FIELDS = ['cover']
+COVER_DIR = 'assets/podcast/'
+
 FEATURED_COUNT = 3
 
 # Markerpaare in den Zieldateien. Alles zwischen START und END gehoert dem
@@ -165,7 +171,7 @@ def load_meta():
         missing = [f for f in REQUIRED_FIELDS if f not in entry]
         if missing:
             fail('Eintrag %s: Felder fehlen: %s' % (key, ', '.join(missing)))
-        extra = [f for f in entry if f not in REQUIRED_FIELDS]
+        extra = [f for f in entry if f not in REQUIRED_FIELDS + OPTIONAL_FIELDS]
         if extra:
             fail('Eintrag %s: unbekannte Felder: %s' % (key, ', '.join(extra)))
 
@@ -200,6 +206,14 @@ def load_meta():
             fail('Eintrag %s: featured muss true oder false sein.' % key)
         if entry['featured']:
             featured.append(num)
+
+        if 'cover' in entry:
+            if not re.match(r'^[a-z0-9-]+$', str(entry['cover'])):
+                fail('Eintrag %s: cover ist kein gueltiger Dateistamm.' % key)
+            for endung in ('-cover.webp', '-cover-sm.webp', '-og.jpg'):
+                bild = COVER_DIR + entry['cover'] + endung
+                if not os.path.exists(os.path.join(ROOT, bild)):
+                    fail('Eintrag %s: Bild fehlt: %s' % (key, bild))
 
         tio = entry['trackIdOverride']
         if tio is not None and not re.match(r'^\d+$', str(tio)):
@@ -272,7 +286,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:image" content="@@OGIMAGE@@" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="@@SERIES@@ – David Liebnau" />
+<meta property="og:image:alt" content="@@OGALT@@" />
 <meta property="og:locale" content="de_DE" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="@@SEOTITLE@@" />
@@ -285,7 +299,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   "url": "@@CANONICAL@@",
   "name": "@@TITLE_JSON@@",
   "description": "@@DESC_JSON@@",
-  "inLanguage": "de",
+  "inLanguage": "de",@@IMAGE_JSON@@
   "partOfSeries": {
     "@type": "PodcastSeries",
     "name": "@@SERIES@@",
@@ -372,9 +386,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
         <h1>@@TITLE@@</h1>
         <a href="@@LISTEN@@" class="btn btn--gold" target="_blank" rel="noopener">Jetzt reinhören <span class="arrow">→</span></a>
       </div>
-      <div class="ep-hero-cover" aria-hidden="true">
-        <podcast-cover></podcast-cover>
-      </div>
+@@HEROCOVER@@
     </div>
   </div>
 </header>
@@ -473,6 +485,22 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 def render_page(num, entry, body):
     canonical = canonical_for(entry['subpage'])
     listen = entry['spotifyUrl'] or SPOTIFY_SHOW
+    cover = entry.get('cover')
+    if cover:
+        og_image = SITE + '/' + COVER_DIR + cover + '-og.jpg'
+        og_alt = esc('Cover der Folge: ' + entry['title'])
+        image_json = '\n  "image": "%s/%s%s-cover.webp",' % (SITE, COVER_DIR, cover)
+        hero_cover = (
+            '      <div class="ep-hero-cover ep-hero-cover--folge">\n'
+            '        <img src="../%s%s-cover.webp" width="800" height="800" alt="%s" />\n'
+            '      </div>' % (COVER_DIR, cover, og_alt))
+    else:
+        og_image = OG_IMAGE
+        og_alt = SERIES_NAME + ' – David Liebnau'
+        image_json = ''
+        hero_cover = ('      <div class="ep-hero-cover" aria-hidden="true">\n'
+                      '        <podcast-cover></podcast-cover>\n'
+                      '      </div>')
     out = PAGE_TEMPLATE
     for needle, value in (
         ('@@SEOTITLE@@',  esc(entry['seoTitle'])),
@@ -481,7 +509,10 @@ def render_page(num, entry, body):
         ('@@DESC_JSON@@',  jesc(entry['description'])),
         ('@@TITLE@@',     esc(entry['title'])),
         ('@@CANONICAL@@', canonical),
-        ('@@OGIMAGE@@',   OG_IMAGE),
+        ('@@OGIMAGE@@',   og_image),
+        ('@@OGALT@@',     og_alt),
+        ('@@HEROCOVER@@', hero_cover),
+        ('@@IMAGE_JSON@@', image_json),
         ('@@SERIES@@',    SERIES_NAME),
         ('@@SITE@@',      SITE),
         ('@@NUM@@',       str(num)),
@@ -524,11 +555,21 @@ def extract_body(path, num):
     return body
 
 
+def inline(text):
+    """[Text](Adresse), **fett** und *kursiv* innerhalb einer Zeile."""
+    t = esc(text)
+    t = re.sub(r'\[([^\]]+)\]\(((?:https?://|mailto:)[^)\s]+)\)',
+               r'<a href="\2">\1</a>', t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', t)
+    return t
+
+
 def body_from_content_file(path):
     """Baut den Fliesstext aus einer einfachen Quelldatei.
 
     Zeilen mit "## " am Anfang werden zu <h3>, alle anderen zu <p>.
-    Leerzeilen werden uebersprungen. Die Auszeichnung ist bewusst
+    Leerzeilen werden uebersprungen. Links, fett und kursiv: siehe inline(). Die Auszeichnung ist bewusst
     ausdruecklich: die alte Heuristik "kurze Zeile ohne Punkt ist eine
     Ueberschrift" hat Absaetze still zu Ueberschriften gemacht.
     """
@@ -545,7 +586,7 @@ def body_from_content_file(path):
             fail('Quelldatei %s: Ueberschriften bitte mit "## " auszeichnen, '
                  'gefunden:\n  %s' % (path, line[:120]))
         else:
-            out.append('    <p>%s</p>' % esc(line))
+            out.append('    <p>%s</p>' % inline(line))
     if not out:
         fail('Quelldatei %s enthaelt keinen Text.' % path)
     return '\n'.join(out)
@@ -577,7 +618,7 @@ def render_featured(meta):
             '      <article class="episode">\n'
             '        <a class="episode-card-link" href="%(sub)s" tabindex="-1" aria-hidden="true"></a>\n'
             '        <div class="episode-thumb">\n'
-            '          <img src="assets/podcast-cover-spotify-sm.webp" width="240" height="240" loading="lazy" alt="EP %(pad)s" />\n'
+            '          <img src="%(thumb)s" width="240" height="240" loading="lazy" alt="EP %(pad)s" />\n'
             '        </div>\n'
             '        <div class="episode-body">\n'
             '          <span class="eyebrow">Episode %(pad)s</span>\n'
@@ -589,7 +630,9 @@ def render_featured(meta):
             '          </div>\n'
             '        </div>\n'
             '      </article>'
-            % {'sub': e['subpage'], 'pad': pad2(num), 'title': esc(e['title']),
+            % {'thumb': (COVER_DIR + e['cover'] + '-cover-sm.webp' if e.get('cover')
+                         else 'assets/podcast-cover-spotify-sm.webp'),
+               'sub': e['subpage'], 'pad': pad2(num), 'title': esc(e['title']),
                'desc': esc(e['description']), 'listen': listen})
     return '\n'.join(cards)
 
@@ -748,6 +791,8 @@ def cmd_new(args):
         ('featured', False),
         ('trackIdOverride', None),
     ])
+    if args.cover:
+        entry['cover'] = args.cover
 
     raw = json.loads(read(META_FILE), object_pairs_hook=OrderedDict)
     raw[str(num)] = entry
@@ -788,6 +833,8 @@ def main():
     n.add_argument('--content', required=True, help='Quelldatei mit dem Text')
     n.add_argument('--tags', required=True, help='kommagetrennt')
     n.add_argument('--spotify', default=None)
+    n.add_argument('--cover', default=None,
+                   help='Dateistamm eigener Bilder in assets/podcast/, z. B. ep-30')
     n.set_defaults(func=cmd_new)
 
     args = p.parse_args()

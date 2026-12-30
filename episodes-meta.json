@@ -387,5 +387,19 @@
     ],
     "featured": false,
     "trackIdOverride": null
+  },
+  "30": {
+    "subpage": "episodes/ep-30-dein-koerper-weiss-es-laengst.html",
+    "title": "Dein Körper weiß es längst",
+    "seoTitle": "Dein Körper weiß es längst: Verstand und Bauchgefühl nutzen",
+    "description": "Du weißt nicht, wie es weitergeht? Ein Gespräch mit meinem Sohn Joshua darüber, wie du Verstand und Bauchgefühl für deine Entscheidung nutzt.",
+    "spotifyUrl": null,
+    "tags": [
+      "Selbstfuehrung",
+      "Intuition"
+    ],
+    "featured": false,
+    "trackIdOverride": null,
+    "cover": "ep-30"
   }
 }
