@@ -1992,6 +1992,7 @@ podcast-cover { display: contents; }
 .neue-folge-text .eyebrow { display: block; margin-bottom: 1.25rem; }
 .neue-folge-text h2 { margin-bottom: 1.25rem; }
 .neue-folge-text p { max-width: 48ch; }
+.neue-folge-youtube { display: inline-block; margin-top: 1.75rem; }
 .neue-folge-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 @media (max-width: 760px) { .neue-folge-grid { grid-template-columns: 1fr; } }
 
