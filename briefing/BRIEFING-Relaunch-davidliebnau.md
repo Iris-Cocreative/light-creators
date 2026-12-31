@@ -243,7 +243,7 @@ Kompletter Ersatz:
 
 **Karte 1**
 - Titel: `Für Unternehmen: Briefing-Gespräch`
-- Text: `60 Minuten, kostenlos, per Video. Du schilderst die Lage, ich sage dir, ob und wie ich damit arbeiten würde. Danach bekommst du eine Skizze mit Format, Aufwand, Zeitrahmen und Preis, spätestens innerhalb einer Woche. Ohne dieses Gespräch mache ich kein Angebot.`
+- Text: `30 Minuten, unverbindlich, per Video. Du schilderst die Lage, ich sage dir, ob und wie ich damit arbeiten würde. Danach bekommst du eine Skizze mit Format, Aufwand, Zeitrahmen und Preis, spätestens innerhalb einer Woche. Ohne dieses Gespräch mache ich kein Angebot.`
 - Button: `Briefing-Gespräch anfragen`
 
 **Karte 2**
@@ -323,7 +323,7 @@ Struktur analog zur bestehenden Threshold-Seite, gleiche Komponenten, gleiche Ty
 **Abschluss**
 - H2: `Briefing-Gespräch`
 - `Ich duze in der Regel. Wenn dir das Sie lieber ist, sag es einfach, das ist überhaupt kein Thema.`
-- `60 Minuten, kostenlos, per Video. Du schilderst die Lage. Ich stelle Fragen und sage dir ehrlich, ob ich der Richtige bin. Wenn ja, bekommst du innerhalb einer Woche eine Skizze mit Format, Aufwand, Zeitrahmen und Preis. Wenn nein, sage ich dir, wen ich stattdessen empfehle.`
+- `30 Minuten, unverbindlich, per Video. Du schilderst die Lage. Ich stelle Fragen und sage dir ehrlich, ob ich der Richtige bin. Wenn ja, bekommst du innerhalb einer Woche eine Skizze mit Format, Aufwand, Zeitrahmen und Preis. Wenn nein, sage ich dir, wen ich stattdessen empfehle.`
 - Button: `Gespräch anfragen`
 
 ---

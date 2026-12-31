@@ -152,7 +152,7 @@ Diese Zeile entfällt in der englischen Fassung ersatzlos. Im Englischen gibt
 es die Unterscheidung nicht, der Satz wäre sinnlos.
 
 **Text**
-60 minutes, free of charge, by video. You describe the situation. I ask
+30 minutes, no obligation, by video. You describe the situation. I ask
 questions and tell you honestly whether I am the right person. If I am, you
 receive an outline with format, scope, timeline and price within a week. If I
 am not, I tell you who I would recommend instead.

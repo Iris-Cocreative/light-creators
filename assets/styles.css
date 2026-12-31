@@ -1979,6 +1979,23 @@ podcast-cover { display: contents; }
 }
 
 /* ============================================
+   NEUE FOLGE (podcast.html)
+   ============================================ */
+.neue-folge { background: var(--bg); }
+.neue-folge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+.neue-folge-cover img { display: block; width: 100%; height: auto; box-shadow: 0 18px 44px rgba(4,23,31,0.22); }
+.neue-folge-text .eyebrow { display: block; margin-bottom: 1.25rem; }
+.neue-folge-text h2 { margin-bottom: 1.25rem; }
+.neue-folge-text p { max-width: 48ch; }
+.neue-folge-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+@media (max-width: 760px) { .neue-folge-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
    EPISODE ARCHIVE
    ============================================ */
 .archive-section { background: var(--bg); }
@@ -2211,6 +2228,18 @@ footer {
   color: var(--accent);
   font-size: 1rem;
 }
+.footer-social { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.footer-social a {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-deep-blue);
+  color: var(--color-deep-blue);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  transition: background 0.3s, color 0.3s;
+}
+.footer-social a:hover,
+.footer-social a:focus-visible { background: var(--color-deep-blue); color: var(--color-cream); }
 .footer-col h5 {
   font-family: var(--font-body);
   font-size: 0.75rem;
@@ -2311,7 +2340,7 @@ footer {
   transition: opacity 0.2s;
 }
 .ep-back:hover { opacity: 1; }
-.ep-hero .eyebrow { margin-bottom: 0.5rem; }
+.ep-hero .eyebrow { display: block; margin-bottom: 0.5rem; }
 .ep-hero h1 {
   color: var(--color-cream);
   margin-top: 0.4rem;
@@ -2338,6 +2367,17 @@ footer {
   line-height: 1.8;
   color: var(--color-deep-blue);
   max-width: 68ch;
+}
+.ep-content p a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+/* Folge mit eigenem Cover: auch auf dem Handy sichtbar. */
+.ep-hero-cover--folge img { display: block; width: 100%; height: auto; box-shadow: 0 18px 44px rgba(4,23,31,0.45); }
+@media (max-width: 660px) {
+  .ep-hero-cover--folge { display: block; max-width: 320px; }
 }
 .ep-cta-block {
   display: flex;

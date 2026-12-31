@@ -353,15 +353,25 @@ python3 tools/generate_episode.py new 30 \
 Das schreibt die Seite und aktualisiert `episodes-meta.json`, `podcast.html`
 und `sitemap.xml` in einem Zug.
 
+Eigenes Cover (seit Folge 30): Bilder als `ep-NN-cover.webp` (800),
+`ep-NN-cover-sm.webp` (240) und `ep-NN-og.jpg` (1200 × 630) in
+`assets/podcast/` ablegen und `--cover ep-NN` mitgeben. Im Text gehen Links
+`[Text](Adresse)`, `**fett**` und `*kursiv*`. Von Hand zu pflegen bleiben in
+`podcast.html` der Abschnitt `#neue-folge` und die drei Karten unter
+„Ausgewählte Episoden zum Weiterlesen".
+
 Weitere Befehle: `check --diff` zeigt, was sich ändern würde, ohne zu
 schreiben. `rebuild` baut alle Episodenseiten aus der Vorlage neu. `sync`
 schreibt nur die abgeleiteten Stellen neu.
 
 Die iTunes-Abfrage in `podcast.html` bleibt davon unberührt. Sie füllt das
-Archiv live aus dem Apple-Feed und braucht keine Pflege. Die Tabelle
-`NUMBER_OVERRIDES` für die Folgen 19 bis 21 bleibt die arbeitende Quelle;
-`trackIdOverride` in `episodes-meta.json` hält dieselbe Zuordnung, und das
-Skript bricht ab, wenn beide auseinanderlaufen.
+Archiv live aus dem Apple-Feed und braucht keine Pflege. Sortiert
+wird nur nach Veröffentlichungsdatum. Folgennummern stehen seit dem
+31.12.2026 weder im Feed noch sichtbar auf der Website (Davids Entscheidung);
+intern und in den Dateinamen zählen sie weiter. Neue Folgen finden ihre Seite über den Titel:
+`title` in `episodes-meta.json` muss dem Titel bei Podigee entsprechen. Weicht
+er ab, die Apple-trackId in `NUMBER_OVERRIDES` und als `trackIdOverride`
+eintragen; laufen beide auseinander, bricht das Skript ab.
 
 Offen: Für die Folgen 0 bis 23 fehlt die `spotifyUrl`. Ohne Wert verlinkt
 „Jetzt reinhören" auf die Show statt auf die Folge. Die öffentliche
