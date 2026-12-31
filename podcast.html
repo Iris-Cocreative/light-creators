@@ -674,13 +674,33 @@
 
   function pad(n) { return String(n).padStart(2, '0'); }
 
-  // Episodes 19–21 were published without a "#N" anywhere in their Apple
+  // Episodes 0–21 and 30 are published without a "#N" anywhere in their Apple
   // metadata, so the two patterns below can't find a number and they used to
   // fall through to the trailer branch. Pin them by Apple trackId.
   var NUMBER_OVERRIDES = {
-    '1000759956462': 21, // Dein Deck überzeugt. Dein Nervensystem nicht.
-    '1000758342975': 20, // Passion reicht nicht — warum Investoren nachhaltige Obsession suchen.
-    '1000756936240': 19  // Wer bin ich — und wenn ja, wie viele?
+    '1000810203279': 30,
+    '1000759956462': 21,
+    '1000758342975': 20,
+    '1000756936240': 19,
+    '1000742410165': 18,
+    '1000740342649': 17,
+    '1000739242449': 16,
+    '1000738221742': 15,
+    '1000737245266': 14,
+    '1000736205571': 13,
+    '1000735154143': 12,
+    '1000733818653': 11,
+    '1000732745397': 10,
+    '1000732239330': 9,
+    '1000731734505': 8,
+    '1000731076816': 7,
+    '1000730512783': 6,
+    '1000730036978': 5,
+    '1000729629382': 4,
+    '1000729440868': 3,
+    '1000729211824': 2,
+    '1000729210720': 1,
+    '1000729209357': 0
   };
 
   // Newer episodes: number is in shortDescription ("Leise Kraft: #29,")
@@ -797,11 +817,9 @@
         .filter(function (r) { return r.wrapperType === 'podcastEpisode'; })
         .sort(function (a, b) { return new Date(b.releaseDate) - new Date(a.releaseDate); });
 
-      // The show trailer is the oldest item in the feed, so newest-first sorting
-      // buries it at the bottom. It belongs at the top of the list.
-      var trailers = all.filter(function (ep) { return getContentNum(ep) === null; });
+      // Strictly newest first. The show trailer is the oldest item and comes last.
       var numbered = all.filter(function (ep) { return getContentNum(ep) !== null; });
-      episodes = trailers.concat(numbered);
+      episodes = all;
 
       maxContentNum = Math.max.apply(null, numbered.map(function(ep) {
         var n = getContentNum(ep); return n !== null ? n : -1;

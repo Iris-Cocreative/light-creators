@@ -366,7 +366,7 @@ schreibt nur die abgeleiteten Stellen neu.
 
 Die iTunes-Abfrage in `podcast.html` bleibt davon unberührt. Sie füllt das
 Archiv live aus dem Apple-Feed und braucht keine Pflege. Die Tabelle
-`NUMBER_OVERRIDES` für die Folgen 19 bis 21 bleibt die arbeitende Quelle;
+`NUMBER_OVERRIDES` für die Folgen 0 bis 21 und 30 bleibt die arbeitende Quelle;
 `trackIdOverride` in `episodes-meta.json` hält dieselbe Zuordnung, und das
 Skript bricht ab, wenn beide auseinanderlaufen.
 
