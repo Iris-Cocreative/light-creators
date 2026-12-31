@@ -309,8 +309,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     "@type": "Person",
     "name": "David Liebnau",
     "url": "@@SITE@@/"
-  },
-  "episodeNumber": @@NUM@@
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -382,7 +381,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     <div class="ep-hero-grid">
       <div class="ep-hero-text">
         <a href="../podcast.html" class="ep-back">← Alle Episoden</a>
-        <span class="eyebrow">Episode @@PADDED@@</span>
+        <span class="eyebrow">Leise Kraft, der Podcast</span>
         <h1>@@TITLE@@</h1>
         <a href="@@LISTEN@@" class="btn btn--gold" target="_blank" rel="noopener">Jetzt reinhören <span class="arrow">→</span></a>
       </div>
@@ -519,8 +518,6 @@ def render_page(num, entry, body):
         ('@@IMAGE_JSON@@', image_json),
         ('@@SERIES@@',    SERIES_NAME),
         ('@@SITE@@',      SITE),
-        ('@@NUM@@',       str(num)),
-        ('@@PADDED@@',    pad2(num)),
         ('@@LISTEN@@',    listen),
         ('@@BODYOPEN@@',  BODY_OPEN),
         ('@@BODYCLOSE@@', BODY_CLOSE),
@@ -604,8 +601,8 @@ def render_index(meta):
     lines = []
     for num in sorted(meta):
         e = meta[num]
-        lines.append('    <li><a href="%s">Episode %d: %s</a></li>'
-                     % (canonical_for(e['subpage']), num, esc(e['title'])))
+        lines.append('    <li><a href="%s">%s</a></li>'
+                     % (canonical_for(e['subpage']), esc(e['title'])))
     return '\n'.join(lines)
 
 
@@ -622,10 +619,9 @@ def render_featured(meta):
             '      <article class="episode">\n'
             '        <a class="episode-card-link" href="%(sub)s" tabindex="-1" aria-hidden="true"></a>\n'
             '        <div class="episode-thumb">\n'
-            '          <img src="%(thumb)s" width="240" height="240" loading="lazy" alt="EP %(pad)s" />\n'
+            '          <img src="%(thumb)s" width="240" height="240" loading="lazy" alt="" />\n'
             '        </div>\n'
             '        <div class="episode-body">\n'
-            '          <span class="eyebrow">Episode %(pad)s</span>\n'
             '          <h3>%(title)s</h3>\n'
             '          <p>%(desc)s</p>\n'
             '          <div class="episode-actions">\n'
@@ -636,7 +632,7 @@ def render_featured(meta):
             '      </article>'
             % {'thumb': (COVER_DIR + e['cover'] + '-cover-sm.webp' if e.get('cover')
                          else 'assets/podcast-cover-spotify-sm.webp'),
-               'sub': e['subpage'], 'pad': pad2(num), 'title': esc(e['title']),
+               'sub': e['subpage'], 'title': esc(e['title']),
                'desc': esc(e['description']), 'listen': listen})
     return '\n'.join(cards)
 

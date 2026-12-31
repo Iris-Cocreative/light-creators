@@ -367,7 +367,8 @@ schreibt nur die abgeleiteten Stellen neu.
 Die iTunes-Abfrage in `podcast.html` bleibt davon unberührt. Sie füllt das
 Archiv live aus dem Apple-Feed und braucht keine Pflege. Sortiert
 wird nur nach Veröffentlichungsdatum. Folgennummern stehen seit dem
-31.12.2026 nicht mehr im Feed. Neue Folgen finden ihre Seite über den Titel:
+31.12.2026 weder im Feed noch sichtbar auf der Website (Davids Entscheidung);
+intern und in den Dateinamen zählen sie weiter. Neue Folgen finden ihre Seite über den Titel:
 `title` in `episodes-meta.json` muss dem Titel bei Podigee entsprechen. Weicht
 er ab, die Apple-trackId in `NUMBER_OVERRIDES` und als `trackIdOverride`
 eintragen; laufen beide auseinander, bricht das Skript ab.

@@ -2340,7 +2340,7 @@ footer {
   transition: opacity 0.2s;
 }
 .ep-back:hover { opacity: 1; }
-.ep-hero .eyebrow { margin-bottom: 0.5rem; }
+.ep-hero .eyebrow { display: block; margin-bottom: 0.5rem; }
 .ep-hero h1 {
   color: var(--color-cream);
   margin-top: 0.4rem;
