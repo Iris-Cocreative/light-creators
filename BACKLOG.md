@@ -365,10 +365,12 @@ schreiben. `rebuild` baut alle Episodenseiten aus der Vorlage neu. `sync`
 schreibt nur die abgeleiteten Stellen neu.
 
 Die iTunes-Abfrage in `podcast.html` bleibt davon unberührt. Sie füllt das
-Archiv live aus dem Apple-Feed und braucht keine Pflege. Die Tabelle
-`NUMBER_OVERRIDES` für die Folgen 0 bis 21 und 30 bleibt die arbeitende Quelle;
-`trackIdOverride` in `episodes-meta.json` hält dieselbe Zuordnung, und das
-Skript bricht ab, wenn beide auseinanderlaufen.
+Archiv live aus dem Apple-Feed und braucht keine Pflege. Sortiert
+wird nur nach Veröffentlichungsdatum. Folgennummern stehen seit dem
+31.12.2026 nicht mehr im Feed. Neue Folgen finden ihre Seite über den Titel:
+`title` in `episodes-meta.json` muss dem Titel bei Podigee entsprechen. Weicht
+er ab, die Apple-trackId in `NUMBER_OVERRIDES` und als `trackIdOverride`
+eintragen; laufen beide auseinander, bricht das Skript ab.
 
 Offen: Für die Folgen 0 bis 23 fehlt die `spotifyUrl`. Ohne Wert verlinkt
 „Jetzt reinhören" auf die Show statt auf die Folge. Die öffentliche

@@ -672,15 +672,21 @@
     return d.textContent || d.innerText || '';
   }
 
-  var maxContentNum = 0;
-
   function pad(n) { return String(n).padStart(2, '0'); }
 
-  // Episodes 0–21 and 30 are published without a "#N" anywhere in their Apple
-  // metadata, so the two patterns below can't find a number and they used to
-  // fall through to the trailer branch. Pin them by Apple trackId.
+  // The feed no longer carries episode numbers. The archive is sorted by release
+  // date only. This table links published episodes to their page by Apple trackId;
+  // newer ones are matched by title against episodes-meta.json.
   var NUMBER_OVERRIDES = {
     '1000810203279': 30,
+    '1000770777233': 29,
+    '1000769572933': 28,
+    '1000768627945': 27,
+    '1000767309638': 26,
+    '1000766154958': 25,
+    '1000764111478': 24,
+    '1000762505030': 23,
+    '1000761219157': 22,
     '1000759956462': 21,
     '1000758342975': 20,
     '1000756936240': 19,
@@ -704,9 +710,8 @@
     '1000729210720': 1,
     '1000729209357': 0
   };
+  var TRAILER_ID = '1000727895134';
 
-  // Newer episodes: number is in shortDescription ("Leise Kraft: #29,")
-  // Older episodes: number is at start of trackName ("#0: Wer bin ich...")
   function normTitle(s) {
     return String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim();
   }
@@ -714,24 +719,18 @@
   function getContentNum(ep) {
     var override = NUMBER_OVERRIDES[String(ep.trackId)];
     if (override !== undefined) return override;
-    var dm = (ep.shortDescription || '').match(/:\s*#(\d+)/);
-    if (dm) return parseInt(dm[1], 10);
-    var tm = (ep.trackName || '').match(/^#\s*(\d+)/);
-    if (tm) return parseInt(tm[1], 10);
-    // Neither pattern matched: compare the title with episodes-meta.json, so an
-    // episode published without "#N" isn't mistaken for the trailer.
     var name = normTitle(ep.trackName);
     for (var key in meta) {
       var t = normTitle(meta[key].title);
-      if (t.length > 11 && name.indexOf(t) !== -1) return parseInt(key, 10);
+      if (t === name || (t.length > 11 && name.indexOf(t) !== -1)) return parseInt(key, 10);
     }
     return null;
   }
 
   function renderEpisode(ep) {
     var contentNum = getContentNum(ep);
-    var isTrailer = contentNum === null;
-    var archiveKey = isTrailer ? null : String(contentNum);
+    var isTrailer = String(ep.trackId) === TRAILER_ID;
+    var archiveKey = contentNum === null ? null : String(contentNum);
     var m = archiveKey ? (meta[archiveKey] || null) : null;
 
     var mins = ep.trackTimeMillis ? Math.round(ep.trackTimeMillis / 60000) : '–';
@@ -746,9 +745,10 @@
       thumbLabel = 'Trailer';
       eyebrow = 'Trailer';
     } else {
-      var label = contentNum === maxContentNum ? ' · Neueste' : contentNum === 0 ? ' · Erste Folge' : '';
-      thumbLabel = 'EP ' + pad(contentNum);
-      eyebrow = 'Episode ' + pad(contentNum) + label;
+      var label = ep === episodes[0] ? ' · Neueste' : contentNum === 0 ? ' · Erste Folge' : '';
+      var nr = contentNum === null ? '' : ' ' + pad(contentNum);
+      thumbLabel = 'Episode' + nr;
+      eyebrow = 'Episode' + nr + label;
     }
 
     var thumb = (m && m.cover)
@@ -820,12 +820,7 @@
         .sort(function (a, b) { return new Date(b.releaseDate) - new Date(a.releaseDate); });
 
       // Strictly newest first. The show trailer is the oldest item and comes last.
-      var numbered = all.filter(function (ep) { return getContentNum(ep) !== null; });
       episodes = all;
-
-      maxContentNum = Math.max.apply(null, numbered.map(function(ep) {
-        var n = getContentNum(ep); return n !== null ? n : -1;
-      }));
       var loader = document.getElementById('archive-loading');
       if (loader) loader.remove();
       showMore();
