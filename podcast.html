@@ -636,7 +636,9 @@
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll('section, .episode, .blog-card, .next-card, .factor, .role').forEach(el => {
+  // #archiv ausgenommen: Der Bereich ist auf kleinen Handys so lang, dass nie
+  // 12 Prozent davon sichtbar sind. Er bliebe unsichtbar.
+  document.querySelectorAll('section:not(#archiv), .episode, .blog-card, .next-card, .factor, .role').forEach(el => {
     el.classList.add('fade-in');
     observer.observe(el);
   });
